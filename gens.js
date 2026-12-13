@@ -346,7 +346,7 @@ function gChangeScen() {
   const between = Math.random() < 0.6, d1 = Math.random() < 0.85, d2 = Math.random() < 0.6;
   const law = pick(['regeringsformen', 'tryckfrihetsförordningen', 'yttrandefrihetsgrundlagen']);
   const ok = d1 && between && d2;
-  const text = `Riksdagen röstar <b>${d1 ? 'ja' : 'nej'}</b> till en ändring i ${law}. ${between ? 'Sedan hålls ett riksdagsval, och den nya riksdagen' : 'Två månader senare, utan något val emellan, '} röstar <b>${d2 ? 'ja' : 'nej'}</b> till samma ändring.`;
+  const text = `Riksdagen röstar <b>${d1 ? 'ja' : 'nej'}</b> till en ändring i ${law}. ${between ? 'Sedan hålls ett riksdagsval, och den nya riksdagen röstar' : 'Två månader senare, utan något val emellan, röstar riksdagen'} <b>${d2 ? 'ja' : 'nej'}</b> till samma ändring.`;
   const why = !d1 ? 'Redan det första beslutet blev nej – då blir ingen ändring.' : !between ? 'Det måste hållas ett riksdagsval mellan besluten. Utan val emellan gäller inte ändringen, hur många som än röstar ja.' : !d2 ? 'Den nya riksdagen röstade nej. Väljarna fick säga sitt i valet, och ändringen stoppades.' : 'Två likadana beslut med ett val emellan – nu gäller ändringen.';
   const yes = 'Ja, ändringen gäller', no = 'Nej, ändringen gäller inte';
   return { kind: 'choice', prompt: `<span class="scene">${text}</span><br>Blir grundlagen ändrad?`,
